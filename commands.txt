@@ -1,0 +1,185 @@
+================================================================================
+         ECOMMERCE PRODUCT MANAGEMENT - FASTAPI PROJECT COMMANDS
+================================================================================
+
+--------------------------------------------------------------------------------
+PROJECT SETUP COMMANDS
+--------------------------------------------------------------------------------
+
+# Navigate to project directory
+cd c:\Users\ALL USERS.DESKTOP-93DSICG\Geff\Ecommerce_Product_Management\ecommerce-productmgmt-fastapi
+
+# Create virtual environment
+python -m venv prodmgmt_venv
+
+# Activate virtual environment (Windows PowerShell)
+.\prodmgmt_venv\Scripts\activate
+
+# Deactivate virtual environment
+deactivate
+
+# Install dependencies
+pip install -r requirements.txt
+
+
+--------------------------------------------------------------------------------
+INITIAL ALEMBIC SETUP (FIRST TIME ONLY)
+--------------------------------------------------------------------------------
+
+# Initialize Alembic in the project (creates alembic.ini and migrations folder)
+.\prodmgmt_venv\Scripts\python.exe -m alembic init migrations
+
+# Create the initial migration (auto-generates from your SQLAlchemy models)
+.\prodmgmt_venv\Scripts\python.exe -m alembic revision --autogenerate -m "Initial migration - create all tables"
+
+# Apply the initial migration to create all tables in the database
+.\prodmgmt_venv\Scripts\python.exe -m alembic upgrade head
+
+
+--------------------------------------------------------------------------------
+ALEMBIC MIGRATION COMMANDS (ONGOING USE)
+--------------------------------------------------------------------------------
+
+# Check current migration status
+.\prodmgmt_venv\Scripts\python.exe -m alembic current
+
+# Apply all pending migrations
+.\prodmgmt_venv\Scripts\python.exe -m alembic upgrade head
+
+# Downgrade last migration
+.\prodmgmt_venv\Scripts\python.exe -m alembic downgrade -1
+
+# Create a new migration (auto-generate from model changes)
+.\prodmgmt_venv\Scripts\python.exe -m alembic revision --autogenerate -m "description_of_changes"
+
+# Create an empty migration (manual)
+.\prodmgmt_venv\Scripts\python.exe -m alembic revision -m "migration_name"
+
+# View migration history
+.\prodmgmt_venv\Scripts\python.exe -m alembic history
+
+# Upgrade to specific revision
+.\prodmgmt_venv\Scripts\python.exe -m alembic upgrade <revision_id>
+
+# Downgrade to specific revision
+.\prodmgmt_venv\Scripts\python.exe -m alembic downgrade <revision_id>
+
+# Downgrade all migrations (reset to base)
+.\prodmgmt_venv\Scripts\python.exe -m alembic downgrade base
+
+
+--------------------------------------------------------------------------------
+RUNNING THE APPLICATION
+--------------------------------------------------------------------------------
+
+# Run FastAPI with uvicorn (from project root with venv activated)
+uvicorn src.app.main:app --reload
+
+# OR run using full Python path (if venv not in PATH)
+.\prodmgmt_venv\Scripts\python.exe -m uvicorn src.app.main:app --reload
+
+# Run on a specific port
+uvicorn src.app.main:app --reload --port 8080
+
+# Run for production (no reload)
+uvicorn src.app.main:app --host 0.0.0.0 --port 8000
+
+
+--------------------------------------------------------------------------------
+DEPENDENCY MANAGEMENT
+--------------------------------------------------------------------------------
+
+# Install a new package
+pip install package_name
+
+# Update requirements.txt after installing new packages
+pip freeze > requirements.txt
+
+# Upgrade a package
+pip install --upgrade package_name
+
+# Show installed packages
+pip list
+
+# Uninstall a package
+pip uninstall package_name
+
+
+--------------------------------------------------------------------------------
+UTILITY COMMANDS
+--------------------------------------------------------------------------------
+
+# Kill all running Python/uvicorn processes (use with caution)
+Stop-Process -Name "python" -Force -ErrorAction SilentlyContinue
+Stop-Process -Name "uvicorn" -Force -ErrorAction SilentlyContinue
+
+# Check what's running on port 8000
+netstat -ano | findstr :8000
+
+# View running Python processes
+Get-Process | Where-Object { $_.ProcessName -like "*python*" }
+
+# Kill process by ID
+Stop-Process -Id <process_id> -Force
+
+
+--------------------------------------------------------------------------------
+QUICK START (NEW MACHINE / FRESH CLONE)
+--------------------------------------------------------------------------------
+
+# 1. Navigate to project
+cd c:\Users\ALL USERS.DESKTOP-93DSICG\Geff\Ecommerce_Product_Management\ecommerce-productmgmt-fastapi
+
+# 2. Create and activate venv
+python -m venv prodmgmt_venv
+.\prodmgmt_venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Apply all migrations to database
+.\prodmgmt_venv\Scripts\python.exe -m alembic upgrade head
+
+# 5. Start the server
+.\prodmgmt_venv\Scripts\python.exe -m uvicorn src.app.main:app --reload
+
+
+================================================================================
+                              API URLS
+================================================================================
+
+Root Endpoint:          http://127.0.0.1:8000
+Swagger UI:             http://127.0.0.1:8000/docs
+ReDoc Documentation:    http://127.0.0.1:8000/redoc
+OpenAPI Schema:         http://127.0.0.1:8000/openapi.json
+Health Check:           http://127.0.0.1:8000/health
+
+
+================================================================================
+                           API ENDPOINTS
+================================================================================
+
+CATEGORIES:
+-----------
+GET     /api/v1/categories/                 - Get all categories
+GET     /api/v1/categories/{id}             - Get category by ID
+POST    /api/v1/categories/                 - Create a new category
+POST    /api/v1/categories/{id}/attributes  - Add attribute to category
+
+PRODUCTS:
+---------
+POST    /api/v1/products/                           - Create a new product
+POST    /api/v1/products/{id}/generate-description  - Generate AI description
+
+
+================================================================================
+                         DATABASE INFO
+================================================================================
+
+Server:     (localdb)\MSSQLLocalDB
+Database:   prodmgmt_fastapi_db
+Driver:     ODBC Driver 17 for SQL Server
+Auth:       Windows Authentication (Trusted_Connection=yes)
+
+
+================================================================================
