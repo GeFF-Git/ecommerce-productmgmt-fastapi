@@ -14,8 +14,12 @@ class Settings(BaseSettings):
     DB_PORT: int = 1433
     
     OPENAI_API_KEY: str = "sk-placeholder"
-    AI_PROVIDER: Literal["openai", "mock"] = "mock"
-
+# Added 'langgraph' option
+    AI_PROVIDER: Literal["openai", "mock", "local", "langgraph"] = "langgraph"
+    
+    LOCAL_AI_BASE_URL: str = "http://localhost:11434" 
+    LOCAL_AI_MODEL_NAME: str = "gemma3:1b"
+# property decorators are used to define properties of the class.
     @property
     def SERVER_NAME(self) -> str:
         """SQL Server instance name"""

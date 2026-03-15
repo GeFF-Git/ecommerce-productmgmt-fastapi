@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from src.app.api.v1 import api_router
 from src.app.core.config import settings
 
@@ -7,6 +8,13 @@ app = FastAPI(
     title=settings.PROJECT_NAME,
     description="Ecommerce Product Management API",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins = ["http://localhost:4200"],
+    allow_methods = ["*"],
+    allow_headers = ["*"]
 )
 
 # Include API router with version prefix
